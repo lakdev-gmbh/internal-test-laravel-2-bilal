@@ -1,0 +1,1 @@
+- Use ddev before commands, e.g. "ddev php" or "ddev artisan"

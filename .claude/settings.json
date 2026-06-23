@@ -1,0 +1,9 @@
+{
+    "permissions": {
+        "deny": [
+            "Read(./.env)",
+            "Read(./auth.json)",
+            "Read(./database/seeders/PROD*)"
+        ]
+    }
+}

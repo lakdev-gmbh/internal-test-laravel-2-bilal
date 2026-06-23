@@ -1,0 +1,47 @@
+order deny,allow
+deny from all
+
+# 1. Always allow localhost
+Allow from 127.0.0.1
+# Lakdev All inkl server IP
+Allow from 85.13.146.62
+
+# 2. Allow traffic from WireGuard VPN public IP
+Allow from 5.75.134.181
+# 2b) @Michael Zenger, static IP address
+Allow from 24.134.193.201
+
+# 3. Allow traffic from VPN network ranges (IPv4)
+Allow from 172.30.0.0/24
+
+# 3. Allow traffic from VPN network ranges (IPv6)
+Allow from 2a01:4f8:1c1c:7ccc:ac1e::/64
+
+# 4. Allow from gitlab server
+Allow from 138.199.197.246
+
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Handle X-XSRF-Token Header
+    RewriteCond %{HTTP:x-xsrf-token} .
+    RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Send Requests To Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+</IfModule>

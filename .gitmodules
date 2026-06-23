@@ -1,0 +1,3 @@
+[submodule "packages/clockodo-youtrack-integration"]
+	path = packages/clockodo-youtrack-integration
+	url = https://git.lakdev.de/composer-modules/clockodo-youtrack-integration.git
